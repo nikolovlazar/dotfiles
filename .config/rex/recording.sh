@@ -7,7 +7,7 @@ set -eu
 # Raycast/osascript run with a bare PATH; find rex and jq anyway.
 PATH="$PATH:/opt/homebrew/bin:$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS"
 
-client=$(rex client ls --json | jq -r '[.clients[] | select(.info.kind == "app")][0].client_id // empty')
+client=$(rex client ls --json | jq -r '[.clients[] | select(.info.kind == "app" and .connection_state == "connected")] | max_by(.connected_at) | .client_id // empty')
 set_() { rex ${client:+-C "$client"} do "client.setting.$1" value="$2" >/dev/null; }
 
 case "${1:-}" in
