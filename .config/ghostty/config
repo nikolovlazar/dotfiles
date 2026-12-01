@@ -34,3 +34,7 @@ keybind = alt+super+l=resize_split:right,10
 # Misc
 macos-option-as-alt = true
 clipboard-write = allow
+
+# Recording look, linked in by the Raycast "Recording mode" script and removed
+# by "Undo Recording Mode". Must stay last so it overrides everything above.
+config-file = ?recording-active

@@ -24,3 +24,8 @@ tell application "System Events"
 	do shell script "defaults write com.apple.dock autohide-delay -float 100 && killall Dock"
 end tell
 
+-- Rex: dark glass recording look
+do shell script "$HOME/.config/rex/recording.sh on"
+-- Ghostty: load the translucent recording config (opacity applies after restarting Ghostty)
+do shell script "ln -sf recording $HOME/.config/ghostty/recording-active"
+

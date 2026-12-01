@@ -24,3 +24,8 @@ tell application "System Events"
 	tell dock preferences to set autohide to true
 end tell
 
+-- Rex: back to the everyday look
+do shell script "$HOME/.config/rex/recording.sh off"
+-- Ghostty: drop the recording config (applies after restarting Ghostty)
+do shell script "rm -f $HOME/.config/ghostty/recording-active"
+

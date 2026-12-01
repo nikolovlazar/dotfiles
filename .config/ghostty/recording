@@ -1,0 +1,20 @@
+# Recording look: translucent, blurred terminal over the camera wallpaper.
+# Loaded on top of `config` by ./recording.sh, in a separate Ghostty instance.
+
+theme = rex-merino-dark
+# The main config sets its own cursor colors, which beat the theme's.
+cursor-color = #2f81f7
+cursor-text = #eff8ff
+
+background-opacity = 0.85
+background-blur = 60
+# Keep TUIs that paint their own background (Neovim, tmux) translucent too.
+background-opacity-cells = true
+# Don't dim unfocused splits; every pane should look the same on camera.
+unfocused-split-opacity = 1
+
+window-padding-x = 16
+window-padding-y = 12
+window-padding-balance = true
+macos-titlebar-style = transparent
+window-save-state = never
