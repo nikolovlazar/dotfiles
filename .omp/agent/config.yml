@@ -1,16 +1,16 @@
 modelRoles:
-  smol: openrouter/anthropic/claude-haiku-5.5
-  slow: openrouter/google/gemini-4-carbon:high
-  plan: openrouter/google/gemini-4-carbon:high
-  task: openrouter/openai/gpt-6.1-terra
-  advisor: openrouter/google/gemini-4-hydrogen:medium
-  vision: openrouter/anthropic/claude-haiku-5.5
-  commit: openrouter/deepseek/deepseek-v4.1-flash-1017:low
-  tiny: openrouter/deepseek/deepseek-v4.1-flash-1017:low
-  memory: openrouter/deepseek/deepseek-v4.1-flash-1017:low
-  widget: openrouter/deepseek/deepseek-v4.1-flash-1017:low
-  judge: openrouter/typesafe/jev-1.14
-  default: openrouter/google/gemini-4-carbon
+  smol: anthropic/claude-haiku-5-5:low
+  slow: anthropic/claude-opus-5-5:high
+  plan: anthropic/claude-opus-5-5:high
+  task: anthropic/claude-opus-5-5
+  advisor: anthropic/claude-sonnet-5-5:medium
+  vision: anthropic/claude-sonnet-5-5
+  commit: anthropic/claude-haiku-5-5:low
+  tiny: anthropic/claude-haiku-5-5:low
+  memory: anthropic/claude-haiku-5-5:low
+  widget: anthropic/claude-haiku-5-5:low
+  judge: anthropic/claude-sonnet-5-5:low
+  default: anthropic/claude-opus-5-5
 symbolPreset: nerd
 composer:
   shape: band
@@ -23,30 +23,26 @@ setupVersion: 3
 task:
   showResolvedModelBadge: true
   agentModelOverrides:
-    scout: openrouter/anthropic/claude-haiku-5.5:low
-    sonic: openrouter/deepseek/deepseek-v4.1-flash-1017:low
-    task: openrouter/openai/gpt-6.1-terra
-    reviewer: openrouter/google/gemini-4-hydrogen:high
-    security-reviewer: openrouter/google/gemini-4-carbon:high
+    scout: anthropic/claude-haiku-5-5:low
+    sonic: anthropic/claude-haiku-5-5:low
+    task: anthropic/claude-opus-5-5
+    reviewer: anthropic/claude-opus-5-5:high
+    security-reviewer: anthropic/claude-opus-5-5:high
 retry:
   fallbackChains:
     default:
-      - openrouter/anthropic/claude-sonnet-5.5
-      - openrouter/openai/gpt-6.1-sol
+      - anthropic/claude-sonnet-5-5
+      - anthropic/claude-haiku-5-5
     smol:
-      - openrouter/deepseek/deepseek-v4.1-flash-1017:low
-      - openrouter/openai/gpt-6-luna:low
+      - anthropic/claude-haiku-5-5:low
+      - anthropic/claude-sonnet-5-5:low
     task:
-      - openrouter/google/gemini-4-hydrogen
-      - openrouter/moonshotai/kimi-k3.1-pro
-      - openrouter/anthropic/claude-sonnet-5.5
+      - anthropic/claude-sonnet-5-5
+      - anthropic/claude-haiku-5-5
     slow:
-      - openrouter/anthropic/claude-opus-5.5:high
-      - openrouter/openai/gpt-6.1-sol:high
+      - anthropic/claude-opus-5-5:high
     judge:
-      - openrouter/~typesafe/jev-latest
-      - openrouter/perplexity/pplx-decider-flash-v1.2
-      - "@tiny"
+      - anthropic/claude-haiku-5-5:low
       - "@smol"
 prewalk:
   auto: "on"
@@ -55,3 +51,5 @@ prewalk:
   from: "@default"
 defaultThinkingLevel: auto
 hideThinkingBlock: true
+dev:
+  autoqaConsent: granted
