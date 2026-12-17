@@ -1,7 +1,7 @@
 return {
   {
     'nvim-lualine/lualine.nvim',
-    dependencies = { 'nvim-tree/nvim-web-devicons', 'catppuccin/nvim' },
+    dependencies = { 'nvim-tree/nvim-web-devicons', 'miikanissi/modus-themes.nvim' },
     config = function()
       -- Eviline config for lualine
       -- Author: shadmansaleh

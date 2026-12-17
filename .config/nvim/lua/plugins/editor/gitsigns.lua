@@ -23,7 +23,7 @@ return {
         changedelete = { text = '▌' },
       }
       -- Higher-contrast gutter colors (GitHub-dark diff palette), kept
-      -- applied across colorscheme reloads so Catppuccin can't pastel them.
+      -- applied across colorscheme reloads so the colorscheme can't override them.
       local function gitsigns_hl()
         local add, change, delete = '#56d364', '#e3b341', '#f85149'
         vim.api.nvim_set_hl(0, 'GitSignsAdd', { fg = add })

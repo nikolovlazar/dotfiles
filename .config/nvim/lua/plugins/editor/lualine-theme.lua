@@ -1,21 +1,24 @@
 local M = {}
 
 local function get_palette()
-  local palette = require('catppuccin.palettes').get_palette 'mocha'
+  -- The active Modus palette: operandi or vivendi (from the colorscheme /
+  -- 'background'), with any configured variant (tinted, deuteranopia, ...)
+  -- already applied.
+  local palette = require('modus-themes.colors').setup()
 
   return {
-    bg = palette.base,
-    fg = palette.text,
+    bg = palette.bg_main,
+    fg = palette.fg_main,
     yellow = palette.yellow,
-    cyan = palette.teal,
-    darkblue = palette.crust,
+    cyan = palette.cyan,
+    darkblue = palette.bg_dim,
     green = palette.green,
-    orange = palette.peach,
-    violet = palette.lavender,
-    magenta = palette.mauve,
+    orange = palette.yellow_warmer,
+    violet = palette.blue_warmer,
+    magenta = palette.magenta_cooler,
     blue = palette.blue,
     red = palette.red,
-    pink = palette.pink,
+    pink = palette.magenta,
   }
 end
 
